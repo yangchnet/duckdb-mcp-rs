@@ -1,0 +1,81 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug executable",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=duckdb-mcp-rs"
+                ],
+                "filter": {
+                    "name": "duckdb-mcp-rs",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "sourceLanguages": [
+                "rust"
+            ]
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug unit tests",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--no-run",
+                    "--bin=duckdb-mcp-rs"
+                ],
+                "filter": {
+                    "name": "duckdb-mcp-rs",
+                    "kind": "unittests"
+                }
+            },
+            "args": [
+                "--nocapture"
+            ],
+            "cwd": "${workspaceFolder}",
+            "sourceLanguages": [
+                "rust"
+            ]
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug specific test",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--no-run",
+                    "--bin=duckdb-mcp-rs",
+                    "--nocapture"
+                ],
+                "filter": {
+                    "name": "duckdb-mcp-rs",
+                    "kind": "unittests"
+                }
+            },
+            "args": [
+                "${input:testName}",
+                "--nocapture"
+            ],
+            "cwd": "${workspaceFolder}",
+            "sourceLanguages": [
+                "rust"
+            ]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "testName",
+            "type": "promptString",
+            "description": "Test name to run",
+            "default": "test_duckdb_executor_new"
+        }
+    ]
+}

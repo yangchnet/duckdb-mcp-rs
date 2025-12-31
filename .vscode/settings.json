@@ -1,0 +1,15 @@
+{
+    "lldb.cargo": "/usr/bin/cargo",
+    "rust-analyzer.server.path": "rust-analyzer",
+    "rust-analyzer.cargo.features": "all",
+    "rust-analyzer.debug.engine": "vadimcn.vscode-lldb",
+    "rust-analyzer.debug.engineSettings": {
+        "args": []
+    },
+    "rust-analyzer.debug.openDebugPane": true,
+    "rust-analyzer.runnables.extraArgs": [],
+    "rust-analyzer.check.extraArgs": [],
+    "terminal.integrated.env.linux": {
+        "PATH": "${env:PATH}"
+    }
+}
